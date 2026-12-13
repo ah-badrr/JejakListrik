@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="device_categories">
+        <item>AC</item>
+        <item>Kulkas</item>
+        <item>Lampu</item>
+        <item>TV</item>
+        <item>Kipas</item>
+        <item>Mesin Cuci</item>
+        <item>Rice Cooker</item>
+        <item>Komputer &amp; Laptop</item>
+        <item>Pompa Air</item>
+        <item>Setrika</item>
+        <item>Dispenser</item>
+        <item>Lainnya</item>
+    </string-array>
+
+    <string-array name="eco_tips">
+        <item>Atur AC di suhu 24–26 °C dan bersihkan filter rutin</item>
+        <item>Cabut charger dan adaptor yang tidak sedang dipakai</item>
+        <item>Ganti seluruh lampu pijar atau neon lama ke lampu LED</item>
+        <item>Isi kulkas secukupnya dan pastikan karet pintu rapat</item>
+        <item>Matikan TV, set-top box, dan konsol dari stopkontak</item>
+        <item>Cuci pakaian sekaligus saat kapasitas mesin cuci optimal</item>
+        <item>Manfaatkan pencahayaan matahari dan ventilasi di siang hari</item>
+        <item>Aktifkan mode hemat daya pada komputer dan laptop</item>
+        <item>Matikan dispenser pemanas air saat tidur atau bepergian</item>
+        <item>Setrika pakaian sekaligus dalam satu sesi agar tidak berulang memanaskan</item>
+    </string-array>
+</resources>

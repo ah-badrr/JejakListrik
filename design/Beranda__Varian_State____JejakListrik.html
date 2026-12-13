@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda (Varian State) — JejakListrik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c8024594e3f52b07===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'energy-amber': '#F2A93B',
+        'sage-canvas': '#EEF3EE',
+        'success': '#2E7C5B',
+        'warning': '#996300',
+        'light-primary': '#2E7D5B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D0FFE3',
+        'light-on-primary-container': '#002113',
+        'light-secondary': '#835400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEDD',
+        'light-on-secondary-container': '#452B00',
+        'light-tertiary': '#434844',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#EEF3EE',
+        'light-on-background': '#181D1A',
+        'light-surface': '#EEF3EE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7FAF5',
+        'light-surface-container': '#E6EBE6',
+        'light-surface-container-high': '#DCE2DC',
+        'light-on-surface': '#181D1A',
+        'light-surface-variant': '#DAE5DC',
+        'light-on-surface-variant': '#3F4943',
+        'light-outline': '#6F7A72',
+        'light-outline-variant': '#D0DAD2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'card': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'metric': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'metric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .icon-md { font-size: 20px; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- Android 360dp Frame Shell -->
+  <div class="w-full max-w-sm mx-auto min-h-screen bg-light-surface px-page-margin py-gutter-xl flex flex-col gap-gutter-lg">
+
+    <header class="flex flex-col gap-gutter-xs">
+      <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Varian State Beranda</h1>
+      <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">State kosong, target terlampaui, dan skeleton loading</p>
+    </header>
+
+    <!-- Varian (a): State Kosong -->
+    <section aria-labelledby="beranda-state-a" class="flex flex-col gap-gutter-sm">
+      <h2 id="beranda-state-a" class="font-label text-label-md text-success" data-design-text-token="label-md">(a) State Kosong</h2>
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-card p-gutter-xl flex flex-col items-center text-center gap-gutter-md">
+        <!-- Simple Vector Illustration -->
+        <div class="w-16 h-16 rounded-full bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center">
+          <svg width="34" height="34" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M18 10V18M30 10V18M14 18H34V25C34 30.5228 29.5228 35 24 35C18.4772 35 14 30.5228 14 25V18Z" stroke="#2E7D5B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            <path d="M24 35V41" stroke="#2E7D5B" stroke-width="2.5" stroke-linecap="round"></path>
+            <circle cx="35" cy="14" r="3" fill="#F2A93B"></circle>
+          </svg>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface-variant text-pretty max-w-xs" data-design-text-token="body-md">
+          Belum ada perangkat. Tambahkan perangkat pertama.
+        </p>
+        <button type="button" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-xl rounded-full bg-light-primary text-light-on-primary">
+          <span class="material-symbols-outlined icon-md" aria-hidden="true">add</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Tambah Perangkat</span>
+        </button>
+      </article>
+    </section>
+
+    <!-- Varian (b): Progress Bar Target Merah (112%) -->
+    <section aria-labelledby="beranda-state-b" class="flex flex-col gap-gutter-sm">
+      <h2 id="beranda-state-b" class="font-label text-label-md text-success" data-design-text-token="label-md">(b) Target Bulanan Terlampaui</h2>
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-card p-gutter-lg flex flex-col gap-gutter-sm">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Target bulanan</h3>
+          <span class="font-label text-label-md text-light-error tabular-nums" data-design-text-token="label-md">112% dari target</span>
+        </header>
+        <div class="w-full h-3 rounded-full bg-light-error-container overflow-hidden" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="Target bulanan terlampaui 112 persen">
+          <div class="w-full h-full rounded-full bg-light-error"></div>
+        </div>
+        <p class="font-label text-label-md text-light-error" data-design-text-token="label-md">Melebihi batas 150 kWh — kurangi pemakaian puncak.</p>
+      </article>
+    </section>
+
+    <!-- Varian (c): Skeleton / Loading -->
+    <section aria-labelledby="beranda-state-c" class="flex flex-col gap-gutter-sm">
+      <h2 id="beranda-state-c" class="font-label text-label-md text-success" data-design-text-token="label-md">(c) Skeleton / Loading</h2>
+      <div class="flex flex-col gap-gutter-md" aria-label="Memuat ringkasan energi">
+        <div class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-card p-gutter-lg flex flex-col gap-gutter-sm">
+          <div class="w-28 h-4 rounded bg-light-surface-container"></div>
+          <div class="w-40 h-8 rounded bg-light-surface-container-high"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-card p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="w-20 h-4 rounded bg-light-surface-container"></div>
+            <div class="w-24 h-6 rounded bg-light-surface-container-high"></div>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-card p-gutter-lg flex flex-col gap-gutter-sm">
+            <div class="w-16 h-4 rounded bg-light-surface-container"></div>
+            <div class="w-20 h-6 rounded bg-light-surface-container-high"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+
+
+</body></html>

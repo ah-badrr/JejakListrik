@@ -1,0 +1,149 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User account, electricity tariff, budget, and emission configuration for JejakListrik",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Display name (1-40 characters)"
+        },
+        "email": {
+          "type": "string",
+          "description": "User email address"
+        },
+        "powerPresetKey": {
+          "type": "string",
+          "enum": [
+            "R1_450_SUBSIDI",
+            "R1_900_SUBSIDI",
+            "R1_900_RTM",
+            "R1_1300",
+            "R1_2200",
+            "R2_3500_5500",
+            "R3_6600",
+            "CUSTOM"
+          ],
+          "description": "PLN power tier preset key or CUSTOM"
+        },
+        "tariffPerKwh": {
+          "type": "number",
+          "description": "Tariff in IDR per kWh (>0 and <=10000)"
+        },
+        "billingMode": {
+          "type": "string",
+          "enum": [
+            "PRABAYAR",
+            "PASCABAYAR"
+          ],
+          "description": "Electricity meter billing mode"
+        },
+        "monthlyTargetKwh": {
+          "type": "number",
+          "description": "Monthly electricity consumption target in kWh (>=0 and <=100000)"
+        },
+        "monthlyBudgetRp": {
+          "type": "number",
+          "description": "Monthly electricity budget in IDR (>=0 and <=1000000000)"
+        },
+        "emissionFactor": {
+          "type": "number",
+          "description": "Grid CO2 emission factor in kg CO2 per kWh (0-2, default 0.87)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update"
+        }
+      },
+      "required": [
+        "name",
+        "email",
+        "powerPresetKey",
+        "tariffPerKwh",
+        "billingMode",
+        "monthlyTargetKwh",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Device": {
+      "title": "Device",
+      "description": "Household electronic device monitored in JejakListrik",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "Device name (1-40 characters)"
+        },
+        "category": {
+          "type": "string",
+          "description": "Device category label"
+        },
+        "watt": {
+          "type": "integer",
+          "description": "Active power rating in watts (1-10000)"
+        },
+        "quantity": {
+          "type": "integer",
+          "description": "Number of units (1-100)"
+        },
+        "hoursPerDay": {
+          "type": "number",
+          "description": "Daily active usage hours (0-24 in 0.5 increments)"
+        },
+        "daysPerMonth": {
+          "type": "integer",
+          "description": "Operating days per month (1-31, default 30)"
+        },
+        "standbyWatt": {
+          "type": "number",
+          "description": "Standby power draw in watts (0 <= standbyWatt <= watt)"
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional notes (max 200 characters)"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on creation"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on update"
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "watt",
+        "quantity",
+        "hoursPerDay",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/UserProfile"
+      },
+      "description": "Per-user electricity tariff, budget, and emission settings"
+    },
+    "/users/{userId}/devices/{deviceId}": {
+      "schema": {
+        "$ref": "#/entities/Device"
+      },
+      "description": "User's electronic devices subcollection"
+    }
+  }
+}

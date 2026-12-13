@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="96dp"
+    android:height="96dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Leaf motif with lightning bolt cutout -->
+    <path
+        android:fillType="evenOdd"
+        android:pathData="M52,10 C55,18 64,27 64,41 C64,53 56,64 50,72 C44,64 36,53 36,41 C36,27 49,21 52,10 Z M52,23 L45,35 L49.5,35 L44.5,43 L49.5,43 L45,51 L49.5,51 L48.5,61 L55.5,48 L51.5,48 L56,40 L51.5,40 L55.5,32 L51.8,32 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="78"
+                android:endY="75"
+                android:startX="22"
+                android:startY="35"
+                android:type="linear">
+                <item
+                    android:color="#65C144"
+                    android:offset="0.0" />
+                <item
+                    android:color="#2E7D5B"
+                    android:offset="0.55" />
+                <item
+                    android:color="#157A76"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Open circular crescent arc underneath -->
+    <path android:pathData="M78.37,33.83 A36,36 0 1,1 21.63,33.83 A34,34 0 1,0 78.37,33.83 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="84"
+                android:endY="66"
+                android:startX="16"
+                android:startY="54"
+                android:type="linear">
+                <item
+                    android:color="#65C144"
+                    android:offset="0.0" />
+                <item
+                    android:color="#2E7D5B"
+                    android:offset="0.52" />
+                <item
+                    android:color="#157A76"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+</vector>

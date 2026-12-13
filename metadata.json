@@ -1,0 +1,6 @@
+{
+  "name": "JejakListrik",
+  "description": "Aplikasi pencatat dan estimator konsumsi listrik rumah tangga atau kos bertema SDG 7 dengan perhitungan kWh, biaya, emisi CO2, dan simulasi hemat energi.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

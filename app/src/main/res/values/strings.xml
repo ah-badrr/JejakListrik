@@ -1,0 +1,242 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">JejakListrik</string>
+    <string name="app_tagline">Pantau listrik, hemat energi</string>
+
+    <!-- Navigation -->
+    <string name="nav_home">Beranda</string>
+    <string name="nav_devices">Perangkat</string>
+    <string name="nav_eco">Eco</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Auth -->
+    <string name="auth_login_title">Masuk</string>
+    <string name="auth_login_subtitle">Lanjutkan memantau pemakaian listrikmu</string>
+    <string name="auth_google_button">Masuk dengan Google</string>
+    <string name="auth_google_signing_in">Memproses masuk…</string>
+    <string name="auth_google_note">Masuk dengan akun Google untuk menyimpan dan menyinkronkan data perangkat listrikmu.</string>
+    <string name="auth_cancelled">Proses masuk dibatalkan</string>
+    <string name="auth_failed">Gagal masuk dengan Google, coba lagi</string>
+
+    <!-- Home -->
+    <string name="home_greeting">Halo, %1$s</string>
+    <string name="home_default_user">Pengguna</string>
+    <string name="home_subtitle">Estimasi bulan ini</string>
+    <string name="home_usage_label">Estimasi pemakaian</string>
+    <string name="home_kwh_per_month">kWh/bulan</string>
+    <string name="home_cost_prepaid">Estimasi token</string>
+    <string name="home_cost_postpaid">Estimasi tagihan</string>
+    <string name="home_co2_label">Emisi CO₂</string>
+    <string name="home_co2_kg_value">%1$s kg</string>
+    <string name="home_target_title">Target &amp; Anggaran Bulanan</string>
+    <string name="home_target_percent">%1$d%% dari target %2$s kWh</string>
+    <string name="home_target_over_percent">%1$d%% dari target</string>
+    <string name="home_status_safe">Aman</string>
+    <string name="home_status_warning">Waspada</string>
+    <string name="home_status_over">Melebihi</string>
+    <string name="home_status_no_target">Tanpa target</string>
+    <string name="home_target_under">Masih di bawah target — pertahankan!</string>
+    <string name="home_target_warning">Mendekati batas %1$s kWh — pantau pemakaian puncak.</string>
+    <string name="home_target_over">Melebihi batas %1$s kWh — kurangi pemakaian puncak.</string>
+    <string name="home_target_none">Atur target kWh bulanan di Profil untuk memantau batas pemakaian.</string>
+    <string name="home_budget_remaining">Sisa anggaran: %1$s</string>
+    <string name="home_budget_over">Melebihi anggaran: %1$s</string>
+    <string name="home_top_device_title">Perangkat paling boros</string>
+    <string name="home_top_ranking_title">Top 3 Perangkat Paling Boros</string>
+    <string name="home_rank_number">#%1$d</string>
+    <string name="home_rank_desc">%1$s kWh/bln • %2$s • %3$d%%</string>
+    <string name="home_top_device_desc">%1$s kWh/bulan • %2$d%% dari total</string>
+    <string name="home_quick_access">Menu Cepat</string>
+    <string name="home_quick_add">Tambah Perangkat</string>
+    <string name="home_quick_devices">Daftar Perangkat</string>
+    <string name="home_quick_eco">Tips Hemat</string>
+    <string name="home_quick_profile">Profil Energi</string>
+    <string name="home_empty_message">Belum ada perangkat. Tambahkan perangkat pertama untuk melihat analisis energi.</string>
+
+    <!-- Devices -->
+    <string name="devices_title">Perangkat</string>
+    <string name="devices_summary">%1$d perangkat • %2$s kWh/bulan</string>
+    <string name="devices_sort_badge">Terboros dulu</string>
+    <string name="devices_search_placeholder">Cari nama atau kategori…</string>
+    <string name="devices_search_clear">Hapus pencarian</string>
+    <string name="devices_sort_most_wasteful">Terboros</string>
+    <string name="devices_sort_name">Nama</string>
+    <string name="devices_sort_newest">Terbaru</string>
+    <string name="devices_no_match">Tidak ada perangkat yang cocok dengan pencarianmu.</string>
+    <string name="devices_total_bar_label">Total estimasi</string>
+    <string name="devices_total_bar_value">%1$s kWh • %2$s/bln</string>
+    <string name="devices_more_actions">Menu perangkat</string>
+    <string name="devices_add_fab">Tambah</string>
+    <string name="devices_empty_message">Belum ada perangkat. Tambahkan perangkat pertama.</string>
+    <string name="device_spec">%1$d W × %2$d • %3$s jam/hari</string>
+    <string name="device_spec_full">%1$d W • %2$d unit • %3$s jam/hr • %4$d hr/bln</string>
+    <string name="device_standby_badge">Standby %1$s W</string>
+    <string name="device_kwh_short">%1$s kWh/bln</string>
+
+    <!-- Form -->
+    <string name="form_add_title">Tambah Perangkat</string>
+    <string name="form_edit_title">Ubah Perangkat</string>
+    <string name="form_name_label">Nama perangkat</string>
+    <string name="form_name_hint">Contoh: AC Kamar</string>
+    <string name="form_category_label">Kategori</string>
+    <string name="form_watt_label">Daya aktif (watt)</string>
+    <string name="form_watt_hint">350</string>
+    <string name="form_watt_suffix">W</string>
+    <string name="form_quantity_label">Jumlah unit</string>
+    <string name="form_hours_label">Jam pakai per hari</string>
+    <string name="form_hours_hint">8</string>
+    <string name="form_hours_suffix">jam</string>
+    <string name="form_hours_helper">Kelipatan 0,5 jam (0–24)</string>
+    <string name="form_hours_slider_label">Atur cepat: %1$s jam/hari</string>
+    <string name="form_days_label">Hari pakai/bln</string>
+    <string name="form_days_suffix">hari</string>
+    <string name="form_standby_label">Standby (opsional)</string>
+    <string name="form_standby_helper">0 jika dicabut saat mati</string>
+    <string name="form_notes_label">Catatan (opsional)</string>
+    <string name="form_notes_hint">Contoh: Dipakai malam hari saja</string>
+    <string name="form_notes_counter">%1$d/200</string>
+    <string name="form_preview">Perkiraan: %1$s kWh/bulan • %2$s/bulan</string>
+    <string name="form_preview_3">%1$s kWh/bln • %2$s/bln • %3$s kg CO₂</string>
+    <string name="form_save">Simpan</string>
+    <string name="form_saving">Menyimpan…</string>
+
+    <!-- Detail & Simulation -->
+    <string name="detail_title">Detail Perangkat</string>
+    <string name="detail_daily">Harian</string>
+    <string name="detail_monthly">Bulanan</string>
+    <string name="detail_yearly">Tahunan</string>
+    <string name="detail_cost">Biaya</string>
+    <string name="detail_emission">Emisi</string>
+    <string name="detail_kwh_value">%1$s kWh</string>
+    <string name="detail_cost_per_month">%1$s/bln</string>
+    <string name="detail_cost_per_day">%1$s/hr</string>
+    <string name="detail_cost_per_year">%1$s/thn</string>
+    <string name="detail_co2_per_month">%1$s kg CO₂/bln</string>
+    <string name="detail_co2_card_title">Dampak Emisi CO₂</string>
+    <string name="detail_yearly_co2">%1$s kg CO₂/tahun</string>
+    <string name="detail_trees_equivalent">Setara ~%1$s pohon/tahun</string>
+    <string name="detail_estimate_badge">Estimasi</string>
+    <string name="detail_contribution_title">Kontribusi rumah tangga</string>
+    <string name="detail_contribution_value">%1$s%% dari total pemakaian</string>
+    <string name="detail_tips_title">Tips Hemat Kategori %1$s</string>
+    <string name="sim_title">Simulasi hemat</string>
+    <string name="sim_reduce_value">Kurangi %1$s jam/hari</string>
+    <string name="sim_zero_hours">0 jam</string>
+    <string name="sim_max_hours">%1$s jam</string>
+    <string name="sim_saved_kwh">Hemat %1$s kWh/bulan</string>
+    <string name="sim_saved_cost">Hemat %1$s/bulan</string>
+    <string name="sim_saved_cost_year">Hemat %1$s/tahun</string>
+    <string name="sim_saved_co2">Kurangi %1$s kg CO₂/bulan</string>
+    <string name="sim_new_hours">Jam pakai baru: %1$s jam/hari</string>
+    <string name="sim_new_hours_zero">Jam pakai baru: 0 jam/hari (nonaktif)</string>
+    <string name="sim_apply">Terapkan</string>
+    <string name="sim_min_hours">Jam pakai sudah minimum</string>
+    <string name="action_edit">Edit</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_undo">Urungkan</string>
+    <string name="action_back">Kembali</string>
+    <string name="action_retry">Coba lagi</string>
+    <string name="dialog_delete_title">Hapus perangkat?</string>
+    <string name="dialog_delete_message">%1$s akan dihapus dari daftar.</string>
+
+    <!-- Category Tips -->
+    <string name="tip_cat_ac">Atur suhu AC pada 24–26 °C, aktifkan mode Eco/Timer saat tidur, dan bersihkan filter setiap 2 minggu.</string>
+    <string name="tip_cat_kulkas">Jaga jarak belakang kulkas minimal 10 cm dari dinding, hindari memasukkan makanan panas, dan cek kerapatan karet pintu.</string>
+    <string name="tip_cat_lampu">Gunakan lampu LED berlabel lumen tinggi, matikan lampu ruangan kosong, dan maksimalkan cahaya matahari di siang hari.</string>
+    <string name="tip_cat_tv">Matikan TV dan set-top box dari saklar atau stopkontak agar tidak memakan daya standby sepanjang malam.</string>
+    <string name="tip_cat_kipas">Bersihkan bilah kipas secara berkala agar putaran tetap ringan dan matikan saat meninggalkan ruangan.</string>
+    <string name="tip_cat_mesin_cuci">Kumpulkan cucian hingga muatan ideal sebelum mencuci dan gunakan siklus air dingin bila memungkinkan.</string>
+    <string name="tip_cat_rice_cooker">Masak nasi secukupnya; mode keep-warm terus-menerus selama berjam-jam dapat memakan daya cukup besar.</string>
+    <string name="tip_cat_komputer">Aktifkan mode Sleep otomatis setelah 10–15 menit tidak digunakan dan cabut charger setelah baterai penuh.</string>
+    <string name="tip_cat_pompa">Gunakan pelampung otomatis (radar tandon) agar pompa air tidak sering hidup-mati untuk volume air kecil.</string>
+    <string name="tip_cat_setrika">Setrika pakaian sekaligus dalam satu waktu karena fase pemanasan awal menyedot daya paling tinggi.</string>
+    <string name="tip_cat_dispenser">Matikan saklar pemanas dispenser di malam hari atau gunakan termos air panas jika jarang diseduh.</string>
+    <string name="tip_cat_lainnya">Cabut steker dari stopkontak saat perangkat tidak digunakan untuk menghilangkan konsumsi daya standby.</string>
+
+    <!-- Eco -->
+    <string name="eco_title">Eco &amp; Edukasi</string>
+    <string name="eco_subtitle">Pahami konsumsi listrik dan cara hemat energi</string>
+    <string name="eco_sdg_title">SDG 7: Energi Bersih dan Terjangkau</string>
+    <string name="eco_sdg_summary">Target global akses energi terjangkau &amp; berkelanjutan</string>
+    <string name="eco_sdg_body">Mengatur pemakaian listrik di rumah dan kos membantu menekan tagihan bulanan sekaligus mengurangi emisi karbon. Kebiasaan kecil setiap hari ikut menjaga ketersediaan energi bersih yang lebih hemat dan berkelanjutan sesuai tujuan pembangunan berkelanjutan SDG 7.</string>
+    <string name="eco_watt_title">Cara Membaca Label Watt</string>
+    <string name="eco_watt_summary">Pahami daya aktif, standby, dan satuan kWh</string>
+    <string name="eco_watt_body">Label pada perangkat listrik mencantumkan daya dalam Watt (W) atau kW (1 kW = 1.000 W). Semakin besar Watt, semakin besar energi yang ditarik tiap jam. Perangkat yang tetap tercolok saat mati tetap bisa menyerap daya standby. Contoh: perangkat 100 W menyala 10 jam = 1 kWh.</string>
+    <string name="eco_tips_title">10 Tips Hemat Listrik</string>
+    <string name="eco_tips_summary">Kebiasaan ringan yang langsung memangkas tagihan</string>
+    <string name="eco_tips_count">10 kebiasaan</string>
+    <string name="eco_emission_title">Apa itu Faktor Emisi?</string>
+    <string name="eco_emission_summary">Konversi pemakaian listrik ke jejak karbon CO₂</string>
+    <string name="eco_emission_body">Faktor emisi menunjukkan jumlah rata-rata CO₂ (dalam kg) yang dihasilkan pembangkit listrik untuk memproduksi 1 kWh listrik. Standar jaringan listrik Indonesia sekitar 0,87 kg CO₂/kWh dan dapat kamu sesuaikan di Profil. Sebagai estimasi edukatif, 1 pohon dewasa menyerap sekitar 22 kg CO₂ per tahun.</string>
+    <string name="eco_formula_title">Rumus Perhitungan Aplikasi</string>
+    <string name="eco_formula_summary">Transparansi hitungan kWh, biaya, dan simulasi</string>
+    <string name="eco_formula_body">• kWh harian = ((Watt × Jam + Standby × (24 − Jam)) × Unit) ÷ 1.000\n• kWh bulanan = kWh harian × Hari pakai/bulan\n• Biaya = kWh bulanan × Tarif Rp/kWh\n• Emisi CO₂ = kWh bulanan × Faktor emisi\n• Simulasi hemat = ((Watt − Standby) × Unit × Pengurangan jam × Hari) ÷ 1.000</string>
+
+    <!-- Profile -->
+    <string name="profile_account_card">Data Akun</string>
+    <string name="profile_name_label">Nama</string>
+    <string name="profile_electricity_card">Pengaturan Listrik</string>
+    <string name="profile_power_label">Golongan daya</string>
+    <string name="profile_tariff_label">Tarif per kWh</string>
+    <string name="profile_tariff_prefix">Rp</string>
+    <string name="profile_tariff_helper">Terisi otomatis sesuai golongan, otomatis ke Tarif manual jika diubah</string>
+    <string name="profile_billing_label">Jenis meteran</string>
+    <string name="profile_prepaid">Prabayar</string>
+    <string name="profile_postpaid">Pascabayar</string>
+    <string name="profile_target_label">Target bulanan</string>
+    <string name="profile_target_suffix">kWh</string>
+    <string name="profile_budget_label">Anggaran bulanan</string>
+    <string name="profile_budget_helper">Untuk memantau sisa anggaran listrik di Beranda</string>
+    <string name="profile_emission_label">Faktor emisi karbon</string>
+    <string name="profile_emission_suffix">kg CO₂/kWh</string>
+    <string name="profile_emission_helper">Standar jaringan Indonesia: 0,87 kg CO₂/kWh</string>
+    <string name="profile_save">Simpan</string>
+    <string name="profile_logout">Keluar</string>
+    <string name="dialog_logout_title">Keluar dari akun?</string>
+    <string name="dialog_logout_confirm">Keluar</string>
+
+    <!-- PLN Power Presets & Header Chips -->
+    <string name="preset_450_subsidi">450 VA (Subsidi)</string>
+    <string name="preset_900_subsidi">900 VA (Subsidi)</string>
+    <string name="preset_900_rtm">900 VA (Non-subsidi)</string>
+    <string name="preset_1300">1.300 VA</string>
+    <string name="preset_2200">2.200 VA</string>
+    <string name="preset_3500_5500">3.500–5.500 VA</string>
+    <string name="preset_6600">6.600 VA ke atas</string>
+    <string name="preset_custom">Tarif manual</string>
+    <string name="chip_450">450 VA</string>
+    <string name="chip_900">900 VA</string>
+    <string name="chip_1300">1.300 VA</string>
+    <string name="chip_2200">2.200 VA</string>
+    <string name="chip_3500">3.500 VA</string>
+    <string name="chip_6600">6.600+ VA</string>
+    <string name="chip_custom">Tarif Manual</string>
+
+    <!-- Errors & Status -->
+    <string name="err_email_invalid">Format email tidak valid</string>
+    <string name="err_password_short">Kata sandi minimal 6 karakter</string>
+    <string name="err_password_mismatch">Konfirmasi kata sandi tidak sama</string>
+    <string name="err_name_length">Nama wajib diisi (maks. 40 karakter)</string>
+    <string name="err_watt_range">Daya harus 1–10.000 watt</string>
+    <string name="err_quantity_range">Jumlah harus 1–100 unit</string>
+    <string name="err_hours_range">Jam pakai harus 0–24 jam</string>
+    <string name="err_hours_step">Gunakan kelipatan 0,5 jam</string>
+    <string name="err_days_range">Hari pakai harus 1–31 hari</string>
+    <string name="err_standby_range">Daya standby harus 0 sampai daya aktif</string>
+    <string name="err_notes_length">Catatan maksimal 200 karakter</string>
+    <string name="err_tariff_range">Tarif harus lebih dari 0 dan maks. 10.000</string>
+    <string name="err_target_range">Target harus 0–100.000 kWh</string>
+    <string name="err_budget_range">Anggaran harus 0–1.000.000.000</string>
+    <string name="err_emission_range">Faktor emisi harus 0–2 kg CO₂/kWh</string>
+    <string name="err_number_format">Format angka tidak valid</string>
+    <string name="err_network">Tidak ada koneksi internet</string>
+    <string name="err_permission">Akses data ditolak</string>
+    <string name="err_server_unavailable">Server tidak tersedia, coba lagi</string>
+    <string name="err_generic">Terjadi kesalahan, coba lagi</string>
+    <string name="msg_saved">Berhasil disimpan</string>
+    <string name="msg_saved_offline">Tersimpan di perangkat, akan disinkronkan saat online</string>
+    <string name="msg_deleted">Perangkat dihapus</string>
+    <string name="msg_restored">Perangkat dipulihkan</string>
+    <string name="msg_hours_applied">Pengurangan jam pakai diterapkan</string>
+</resources>

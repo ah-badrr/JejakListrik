@@ -1,0 +1,638 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Beranda — JejakListrik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="c8024594e3f52b07===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'energy-amber': '#F2A93B',
+        'sage-canvas': '#EEF3EE',
+        'success': '#2E7C5B',
+        'warning': '#996300',
+        'light-primary': '#2E7D5B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D0FFE3',
+        'light-on-primary-container': '#002113',
+        'light-secondary': '#835400',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFEEDD',
+        'light-on-secondary-container': '#452B00',
+        'light-tertiary': '#434844',
+        'light-on-tertiary': '#FFFFFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#EEF3EE',
+        'light-on-background': '#181D1A',
+        'light-surface': '#EEF3EE',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F7FAF5',
+        'light-surface-container': '#E6EBE6',
+        'light-surface-container-high': '#DCE2DC',
+        'light-on-surface': '#181D1A',
+        'light-surface-variant': '#DAE5DC',
+        'light-on-surface-variant': '#3F4943',
+        'light-outline': '#6F7A72',
+        'light-outline-variant': '#D0DAD2',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'card': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'metric': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Commissioner"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'metric-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .icon-sm { font-size: 18px; }
+    .icon-md { font-size: 20px; }
+    .icon-lg { font-size: 24px; }
+    input[type="range"].md3-slider {
+      accent-color: #2E7D5B;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- Android 360dp Frame Shell -->
+  <div class="w-full max-w-sm mx-auto min-h-screen bg-light-surface flex flex-col relative">
+
+    <!-- Top App Bar -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="w-12 h-12 rounded-full bg-light-primary-container border border-light-outline-variant flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined icon-lg text-light-on-primary-container" aria-hidden="true">bolt</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">JejakListrik</h1>
+          <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Rumah 1.300 VA • Prabayar</p>
+        </div>
+      </div>
+      <button type="button" id="btn-tarif-info" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Pengaturan tarif listrik" class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant shrink-0 transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined icon-md" aria-hidden="true">tune</span>
+      </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pb-36 flex flex-col gap-gutter-md">
+
+      <!-- Period Filter Chips -->
+      <nav aria-label="Filter periode konsumsi" class="flex items-center gap-gutter-sm overflow-x-auto py-gutter-xs">
+        <button type="button" data-period="bulan" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="period-chip inline-flex items-center justify-center min-h-12 px-gutter-lg rounded-full bg-light-primary text-light-on-primary transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Bulan Ini</span>
+        </button>
+        <button type="button" data-period="minggu" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="period-chip inline-flex items-center justify-center min-h-12 px-gutter-lg rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+          <span class="font-label text-label-md" data-design-text-token="label-md">7 Hari</span>
+        </button>
+        <button type="button" data-period="hari" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="period-chip inline-flex items-center justify-center min-h-12 px-gutter-lg rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary shrink-0">
+          <span class="font-label text-label-md" data-design-text-token="label-md">Hari Ini</span>
+        </button>
+      </nav>
+
+      <!-- Hero Metric Card (MaterialCardView 20dp) -->
+      <section aria-labelledby="hero-metric-title">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-card p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low border border-light-outline-variant text-light-primary shrink-0">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">electric_meter</span>
+              </span>
+              <div>
+                <h2 id="hero-metric-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pemakaian &amp; Estimasi</h2>
+                <p id="hero-period-subtitle" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">1 – 10 Desember • Tarif Rp 1.444,70/kWh</p>
+              </div>
+            </div>
+          </header>
+
+          <div class="grid grid-cols-2 gap-gutter-md items-end">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Estimasi Biaya</span>
+              <span id="metric-cost" class="font-metric text-metric-lg text-light-on-surface tabular-nums" data-design-text-token="metric-lg">Rp 43.341</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs items-end">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Total Konsumsi</span>
+              <span id="metric-kwh" class="font-metric text-metric-md text-light-primary tabular-nums" data-design-text-token="metric-md">84 kWh</span>
+            </div>
+          </div>
+
+          <!-- LinearProgressIndicator -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Batas hemat bulanan (120 kWh)</span>
+              <span id="metric-percent" class="font-label text-label-md text-light-primary tabular-nums" data-design-text-token="label-md">70%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden flex" role="progressbar" aria-valuenow="70" aria-valuemin="0" aria-valuemax="100" aria-label="Progres batas hemat bulanan">
+              <div id="progress-primary" class="h-full w-7/12 rounded-l-full bg-light-primary transition-all duration-surface-enter"></div>
+              <div id="progress-peak" class="h-full w-1/12 rounded-r-full bg-energy-amber transition-all duration-surface-enter"></div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-full bg-light-primary inline-block" aria-hidden="true"></span>
+                Beban dasar 58%
+              </span>
+              <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">
+                <span class="w-2 h-2 rounded-full bg-energy-amber inline-block" aria-hidden="true"></span>
+                Beban puncak 12%
+              </span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 2-Column Summary Row (CO2 & Sisa Token) -->
+      <section aria-label="Ringkasan karbon dan token" class="grid grid-cols-2 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-card p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Jejak Karbon</span>
+            <span class="material-symbols-outlined icon-md text-light-primary" aria-hidden="true">eco</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span id="metric-co2" class="font-metric text-metric-md text-light-on-surface tabular-nums" data-design-text-token="metric-md">26,1 kg CO₂</span>
+            <span class="inline-flex items-center self-start px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">SDG 7 • Efisien</span>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-card p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Sisa Token</span>
+            <span class="material-symbols-outlined icon-md text-warning" aria-hidden="true">battery_charging_60</span>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-metric text-metric-md text-light-on-surface tabular-nums" data-design-text-token="metric-md">36,4 kWh</span>
+            <span class="inline-flex items-center self-start px-gutter-sm py-gutter-xs rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">± 6 hari lagi</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Daily Bar Progress Card (Inspired by design.png pill bars) -->
+      <section aria-labelledby="daily-trend-title">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="w-full bg-light-surface-container-lowest border border-light-outline-variant rounded-card p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 id="daily-trend-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pola Harian</h2>
+              <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Rata-rata 2,8 kWh/hari</p>
+            </div>
+            <span class="font-label text-label-sm text-light-primary px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low border border-light-outline-variant tabular-nums" data-design-text-token="label-sm">Puncak: Sab</span>
+          </header>
+
+          <!-- 7-day pill bar indicator -->
+          <div class="grid grid-cols-7 gap-gutter-sm items-end pt-gutter-xs" role="img" aria-label="Grafik batang pemakaian listrik Senin hingga Minggu">
+            <div class="flex flex-col items-center gap-gutter-xs">
+              <div class="w-full h-16 rounded-full bg-light-surface-container flex items-end overflow-hidden p-0.5">
+                <div class="w-full h-3/5 rounded-full bg-light-primary"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sen</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs">
+              <div class="w-full h-16 rounded-full bg-light-surface-container flex items-end overflow-hidden p-0.5">
+                <div class="w-full h-1/2 rounded-full bg-light-primary"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sel</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs">
+              <div class="w-full h-16 rounded-full bg-light-surface-container flex items-end overflow-hidden p-0.5">
+                <div class="w-full h-2/3 rounded-full bg-light-primary"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Rab</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs">
+              <div class="w-full h-16 rounded-full bg-light-surface-container flex items-end overflow-hidden p-0.5">
+                <div class="w-full h-3/5 rounded-full bg-light-primary"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Kam</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs">
+              <div class="w-full h-16 rounded-full bg-light-surface-container flex items-end overflow-hidden p-0.5">
+                <div class="w-full h-3/4 rounded-full bg-light-primary"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Jum</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs">
+              <div class="w-full h-16 rounded-full bg-light-surface-container flex items-end overflow-hidden p-0.5">
+                <div class="w-full h-5/6 rounded-full bg-energy-amber"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Sab</span>
+            </div>
+            <div class="flex flex-col items-center gap-gutter-xs">
+              <div class="w-full h-16 rounded-full bg-light-surface-container flex items-end overflow-hidden p-0.5">
+                <div class="w-full h-2/3 rounded-full bg-light-primary"></div>
+              </div>
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Min</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Perangkat Utama List -->
+      <section aria-labelledby="devices-section-title" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between px-gutter-xs">
+          <h2 id="devices-section-title" class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Perangkat Terpantau</h2>
+          <span id="device-count-label" class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">4 perangkat</span>
+        </div>
+
+        <div id="device-list" class="flex flex-col gap-gutter-sm">
+          <!-- Device Row 1 -->
+          <button type="button" data-device-name="Pendingin Ruangan" data-device-spec="720 W • 6 jam/hari" data-device-kwh="4,3 kWh/hr" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="device-row w-full min-h-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-card px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-10 h-10 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">ac_unit</span>
+              </span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Pendingin Ruangan</p>
+                <p class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">720 W • 6 jam/hari</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">4,3 kWh</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Rp 6.212/hr</span>
+            </div>
+          </button>
+
+          <!-- Device Row 2 -->
+          <button type="button" data-device-name="Kulkas 2 Pintu" data-device-spec="110 W • 24 jam/hari" data-device-kwh="2,6 kWh/hr" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="device-row w-full min-h-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-card px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">kitchen</span>
+              </span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Kulkas 2 Pintu</p>
+                <p class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">110 W • 24 jam/hari</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">2,6 kWh</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Rp 3.756/hr</span>
+            </div>
+          </button>
+
+          <!-- Device Row 3 -->
+          <button type="button" data-device-name="Lampu LED Rumah" data-device-spec="48 W • 10 jam/hari" data-device-kwh="0,5 kWh/hr" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="device-row w-full min-h-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-card px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">lightbulb</span>
+              </span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Lampu LED Rumah</p>
+                <p class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">48 W • 10 jam/hari</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">0,5 kWh</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Rp 722/hr</span>
+            </div>
+          </button>
+
+          <!-- Device Row 4 -->
+          <button type="button" data-device-name="Penanak Nasi" data-device-spec="350 W • 2 jam/hari" data-device-kwh="0,7 kWh/hr" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="device-row w-full min-h-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-card px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <span class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined icon-md" aria-hidden="true">cooking</span>
+              </span>
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Penanak Nasi</p>
+                <p class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md">350 W • 2 jam/hari</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-end shrink-0">
+              <span class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">0,7 kWh</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">Rp 1.011/hr</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ExtendedFloatingActionButton -->
+    <div class="fixed bottom-24 left-1/2 -translate-x-1/2 w-full max-w-sm px-page-margin flex justify-end pointer-events-none z-20">
+      <button type="button" id="btn-open-catat" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="pointer-events-auto inline-flex items-center justify-center gap-gutter-sm min-h-12 px-gutter-lg rounded-md bg-light-primary text-light-on-primary border border-light-primary transition-opacity duration-state-change ease-state-change hover:opacity-95 active:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-light-primary">
+        <span class="material-symbols-outlined icon-md" aria-hidden="true">bolt</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Catat Daya</span>
+      </button>
+    </div>
+
+    <!-- BottomNavigationView (4 items) -->
+    <nav aria-label="Navigasi utama" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-sm bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-xs z-30">
+      <div class="grid grid-cols-4 gap-gutter-xs">
+        <a href="#beranda" aria-current="page" class="min-h-12 flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <span class="px-gutter-lg py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">home</span>
+          </span>
+          <span class="font-label text-label-sm text-light-on-surface" data-design-text-token="label-sm">Beranda</span>
+        </a>
+        <button type="button" id="nav-catat" class="min-h-12 flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <span class="px-gutter-lg py-gutter-xs rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">add_circle</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Catat</span>
+        </button>
+        <button type="button" id="nav-estimator" class="min-h-12 flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <span class="px-gutter-lg py-gutter-xs rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">calculate</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Estimator</span>
+        </button>
+        <button type="button" id="nav-wawasan" class="min-h-12 flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-md text-light-on-surface-variant hover:text-light-on-surface focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <span class="px-gutter-lg py-gutter-xs rounded-full flex items-center justify-center">
+            <span class="material-symbols-outlined icon-md" aria-hidden="true">insights</span>
+          </span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Wawasan</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- MaterialAlertDialog: Catat & Estimasi Daya (TextInputLayout + Slider) -->
+    <dialog id="dialog-catat" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" aria-labelledby="dialog-catat-title" aria-describedby="dialog-catat-desc" class="w-full max-w-xs rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl text-light-on-surface backdrop:bg-light-on-surface/40">
+      <header class="flex items-start justify-between gap-gutter-sm mb-gutter-md">
+        <div>
+          <h2 id="dialog-catat-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Catat &amp; Estimasi</h2>
+          <p id="dialog-catat-desc" class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Hitung pemakaian harian perangkat.</p>
+        </div>
+        <button type="button" id="btn-close-catat" aria-label="Tutup dialog" class="inline-flex items-center justify-center w-12 h-12 rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="material-symbols-outlined icon-md" aria-hidden="true">close</span>
+        </button>
+      </header>
+
+      <form id="form-catat" class="flex flex-col gap-gutter-md mb-gutter-lg">
+        <!-- TextInputLayout outlined: Nama Perangkat -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Nama Perangkat</span>
+          <input id="input-device-name" type="text" required placeholder="Contoh: Kipas Angin" class="w-full min-h-12 px-gutter-md rounded bg-light-surface-container-lowest border border-light-outline text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </label>
+
+        <!-- TextInputLayout outlined: Daya (Watt) -->
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Daya Listrik (Watt)</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined icon-md text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">bolt</span>
+            <input id="input-device-watt" type="number" min="1" max="5000" value="45" required inputmode="numeric" class="w-full min-h-12 pl-10 pr-gutter-md rounded bg-light-surface-container-lowest border border-light-outline text-body-md text-light-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+          </div>
+        </label>
+
+        <!-- Slider: Durasi Pemakaian (Jam/Hari) -->
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <label for="input-device-hours" class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Durasi per hari</label>
+            <span id="slider-hours-label" class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">8 jam</span>
+          </div>
+          <input id="input-device-hours" type="range" min="1" max="24" value="8" class="md3-slider w-full h-12 cursor-pointer">
+        </div>
+
+        <!-- Live Estimate Box -->
+        <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant p-gutter-md flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Estimasi Harian</span>
+          <span id="live-estimate-output" class="font-label text-label-lg text-light-primary tabular-nums" data-design-text-token="label-lg">0,4 kWh • Rp 520</span>
+        </div>
+      </form>
+
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" id="btn-cancel-catat" class="inline-flex items-center justify-center min-h-12 px-gutter-lg rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Batal</span>
+        </button>
+        <button type="submit" form="form-catat" class="inline-flex items-center justify-center min-h-12 px-gutter-xl rounded-full bg-light-primary text-light-on-primary">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Simpan</span>
+        </button>
+      </footer>
+    </dialog>
+
+    <!-- MaterialAlertDialog: Detail / Hapus Perangkat -->
+    <dialog id="dialog-alert" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" aria-labelledby="dialog-alert-title" aria-describedby="dialog-alert-body" class="w-full max-w-xs rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-xl text-light-on-surface backdrop:bg-light-on-surface/40">
+      <header class="mb-gutter-sm">
+        <h2 id="dialog-alert-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Hapus perangkat?</h2>
+      </header>
+      <div id="dialog-alert-body" class="mb-gutter-xl">
+        <p id="dialog-alert-text" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Perangkat ini akan dihapus dari daftar pantauan bulan ini.</p>
+      </div>
+      <footer class="flex items-center justify-end gap-gutter-sm">
+        <button type="button" id="btn-alert-cancel" class="inline-flex items-center justify-center min-h-12 px-gutter-lg rounded-full text-light-on-surface-variant hover:bg-light-surface-container-low">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Tutup</span>
+        </button>
+        <button type="button" id="btn-alert-confirm" class="inline-flex items-center justify-center min-h-12 px-gutter-lg rounded-full bg-light-error text-light-on-error">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Hapus</span>
+        </button>
+      </footer>
+    </dialog>
+
+  </div>
+
+  <script>
+    (function () {
+      const periodData = {
+        bulan: {
+          subtitle: '1 – 10 Desember • Tarif Rp 1.444,70/kWh',
+          cost: 'Rp 43.341',
+          kwh: '84 kWh',
+          percent: '70%',
+          co2: '26,1 kg CO₂'
+        },
+        minggu: {
+          subtitle: '7 hari terakhir • Tarif Rp 1.444,70/kWh',
+          cost: 'Rp 28.316',
+          kwh: '19,6 kWh',
+          percent: '65%',
+          co2: '16,7 kg CO₂'
+        },
+        hari: {
+          subtitle: 'Hari ini • Tarif Rp 1.444,70/kWh',
+          cost: 'Rp 4.045',
+          kwh: '2,8 kWh',
+          percent: '58%',
+          co2: '2,4 kg CO₂'
+        }
+      };
+
+      const chips = document.querySelectorAll('.period-chip');
+      chips.forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const key = chip.getAttribute('data-period');
+          const d = periodData[key];
+          if (!d) return;
+
+          chips.forEach((c) => {
+            c.setAttribute('aria-pressed', 'false');
+            c.classList.remove('bg-light-primary', 'text-light-on-primary');
+            c.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          });
+          chip.setAttribute('aria-pressed', 'true');
+          chip.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface', 'border', 'border-light-outline-variant');
+          chip.classList.add('bg-light-primary', 'text-light-on-primary');
+
+          document.getElementById('hero-period-subtitle').textContent = d.subtitle;
+          document.getElementById('metric-cost').textContent = d.cost;
+          document.getElementById('metric-kwh').textContent = d.kwh;
+          document.getElementById('metric-percent').textContent = d.percent;
+          document.getElementById('metric-co2').textContent = d.co2;
+        });
+      });
+
+      const dialogCatat = document.getElementById('dialog-catat');
+      const openCatat = () => {
+        if (typeof dialogCatat.showModal === 'function') {
+          dialogCatat.showModal();
+        }
+      };
+      document.getElementById('btn-open-catat').addEventListener('click', openCatat);
+      document.getElementById('nav-catat').addEventListener('click', openCatat);
+      document.getElementById('nav-estimator').addEventListener('click', openCatat);
+      document.getElementById('btn-close-catat').addEventListener('click', () => dialogCatat.close());
+      document.getElementById('btn-cancel-catat').addEventListener('click', () => dialogCatat.close());
+
+      const wattInput = document.getElementById('input-device-watt');
+      const hoursInput = document.getElementById('input-device-hours');
+      const hoursLabel = document.getElementById('slider-hours-label');
+      const estimateOutput = document.getElementById('live-estimate-output');
+
+      const updateEstimate = () => {
+        const w = Math.max(0, Number(wattInput.value) || 0);
+        const h = Math.max(1, Number(hoursInput.value) || 1);
+        const kwh = (w * h) / 1000;
+        const rp = Math.round(kwh * 1444.7);
+        hoursLabel.textContent = h + ' jam';
+        const kwhFmt = kwh.toFixed(1).replace('.', ',');
+        const rpFmt = rp.toLocaleString('id-ID');
+        estimateOutput.textContent = kwhFmt + ' kWh • Rp ' + rpFmt;
+      };
+      wattInput.addEventListener('input', updateEstimate);
+      hoursInput.addEventListener('input', updateEstimate);
+      updateEstimate();
+
+      document.getElementById('form-catat').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('input-device-name').value.trim() || 'Perangkat Baru';
+        const w = Math.max(1, Number(wattInput.value) || 45);
+        const h = Math.max(1, Number(hoursInput.value) || 8);
+        const kwh = (w * h) / 1000;
+        const rp = Math.round(kwh * 1444.7);
+        const kwhFmt = kwh.toFixed(1).replace('.', ',');
+        const rpFmt = rp.toLocaleString('id-ID');
+
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'device-row w-full min-h-12 bg-light-surface-container-lowest border border-light-outline-variant rounded-card px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md text-left transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low';
+        btn.setAttribute('data-device-name', name);
+        btn.innerHTML =
+          '<div class="flex items-center gap-gutter-md min-w-0">' +
+            '<span class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">' +
+              '<span class="material-symbols-outlined icon-md" aria-hidden="true">power</span>' +
+            '</span>' +
+            '<div class="min-w-0">' +
+              '<p class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md"></p>' +
+              '<p class="font-label text-label-md text-light-on-surface-variant tabular-nums" data-design-text-token="label-md"></p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="flex flex-col items-end shrink-0">' +
+            '<span class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg"></span>' +
+            '<span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm"></span>' +
+          '</div>';
+        btn.querySelectorAll('p')[0].textContent = name;
+        btn.querySelectorAll('p')[1].textContent = w + ' W • ' + h + ' jam/hari';
+        btn.querySelectorAll('span')[3].textContent = kwhFmt + ' kWh';
+        btn.querySelectorAll('span')[4].textContent = 'Rp ' + rpFmt + '/hr';
+
+        const list = document.getElementById('device-list');
+        list.prepend(btn);
+        bindRowClick(btn);
+        document.getElementById('device-count-label').textContent = list.children.length + ' perangkat';
+        document.getElementById('input-device-name').value = '';
+        dialogCatat.close();
+      });
+
+      const dialogAlert = document.getElementById('dialog-alert');
+      let pendingRemoveRow = null;
+      const bindRowClick = (row) => {
+        row.addEventListener('click', () => {
+          pendingRemoveRow = row;
+          const name = row.getAttribute('data-device-name') || 'Perangkat';
+          document.getElementById('dialog-alert-title').textContent = 'Hapus ' + name + '?';
+          document.getElementById('dialog-alert-text').textContent = name + ' akan dihapus dari daftar pantauan bulan ini.';
+          if (typeof dialogAlert.showModal === 'function') {
+            dialogAlert.showModal();
+          }
+        });
+      };
+      document.querySelectorAll('.device-row').forEach(bindRowClick);
+      document.getElementById('btn-alert-cancel').addEventListener('click', () => {
+        pendingRemoveRow = null;
+        dialogAlert.close();
+      });
+      document.getElementById('btn-alert-confirm').addEventListener('click', () => {
+        if (pendingRemoveRow) {
+          pendingRemoveRow.remove();
+          const list = document.getElementById('device-list');
+          document.getElementById('device-count-label').textContent = list.children.length + ' perangkat';
+        }
+        pendingRemoveRow = null;
+        dialogAlert.close();
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,125 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidProfile(d) {
+      return d.name is string && d.name.size() >= 1 && d.name.size() <= 40
+        && d.email is string && d.email.size() >= 3 && d.email.size() <= 120
+        && d.powerPresetKey in [
+          'R1_450_SUBSIDI',
+          'R1_900_SUBSIDI',
+          'R1_900_RTM',
+          'R1_1300',
+          'R1_2200',
+          'R2_3500_5500',
+          'R3_6600',
+          'CUSTOM'
+        ]
+        && d.tariffPerKwh is number && d.tariffPerKwh > 0 && d.tariffPerKwh <= 10000
+        && d.billingMode in ['PRABAYAR', 'PASCABAYAR']
+        && d.monthlyTargetKwh is number && d.monthlyTargetKwh >= 0 && d.monthlyTargetKwh <= 100000
+        && (!('monthlyBudgetRp' in d) || (d.monthlyBudgetRp is number && d.monthlyBudgetRp >= 0 && d.monthlyBudgetRp <= 1000000000))
+        && (!('emissionFactor' in d) || (d.emissionFactor is number && d.emissionFactor >= 0 && d.emissionFactor <= 2))
+        && d.createdAt is timestamp && d.createdAt <= request.time
+        && d.updatedAt is timestamp && d.updatedAt <= request.time;
+    }
+
+    function isValidDevice(d) {
+      return d.name is string && d.name.size() >= 1 && d.name.size() <= 40
+        && d.category is string && d.category.size() >= 1 && d.category.size() <= 40
+        && d.watt is int && d.watt >= 1 && d.watt <= 10000
+        && d.quantity is int && d.quantity >= 1 && d.quantity <= 100
+        && d.hoursPerDay is number && d.hoursPerDay >= 0 && d.hoursPerDay <= 24
+        && d.hoursPerDay * 2 == math.floor(d.hoursPerDay * 2)
+        && (!('daysPerMonth' in d) || (d.daysPerMonth is int && d.daysPerMonth >= 1 && d.daysPerMonth <= 31))
+        && (!('standbyWatt' in d) || (d.standbyWatt is number && d.standbyWatt >= 0 && d.standbyWatt <= d.watt))
+        && (!('notes' in d) || (d.notes is string && d.notes.size() <= 200))
+        && d.createdAt is timestamp && d.createdAt <= request.time
+        && d.updatedAt is timestamp && d.updatedAt <= request.time;
+    }
+
+    match /users/{userId} {
+      allow get: if isOwner(userId) && isValidId(userId);
+      allow list: if isOwner(userId) && isValidId(userId);
+      allow create: if isOwner(userId)
+        && isValidId(userId)
+        && incoming().keys().hasAll([
+          'name', 'email', 'powerPresetKey', 'tariffPerKwh',
+          'billingMode', 'monthlyTargetKwh', 'createdAt', 'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'name', 'email', 'powerPresetKey', 'tariffPerKwh',
+          'billingMode', 'monthlyTargetKwh', 'monthlyBudgetRp', 'emissionFactor',
+          'createdAt', 'updatedAt'
+        ])
+        && isValidProfile(incoming());
+      allow update: if isOwner(userId)
+        && isValidId(userId)
+        && isValidProfile(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().email == existing().email
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'powerPresetKey', 'tariffPerKwh',
+          'billingMode', 'monthlyTargetKwh', 'monthlyBudgetRp', 'emissionFactor',
+          'updatedAt'
+        ]);
+      allow delete: if false;
+
+      match /devices/{deviceId} {
+        allow get: if isOwner(userId) && isValidId(userId) && isValidId(deviceId);
+        allow list: if isOwner(userId) && isValidId(userId);
+        allow create: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(deviceId)
+          && incoming().keys().hasAll([
+            'name', 'category', 'watt', 'quantity',
+            'hoursPerDay', 'createdAt', 'updatedAt'
+          ])
+          && incoming().keys().hasOnly([
+            'name', 'category', 'watt', 'quantity',
+            'hoursPerDay', 'daysPerMonth', 'standbyWatt', 'notes',
+            'createdAt', 'updatedAt'
+          ])
+          && isValidDevice(incoming());
+        allow update: if isOwner(userId)
+          && isValidId(userId)
+          && isValidId(deviceId)
+          && isValidDevice(incoming())
+          && incoming().createdAt == existing().createdAt
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'name', 'category', 'watt', 'quantity', 'hoursPerDay',
+              'daysPerMonth', 'standbyWatt', 'notes', 'updatedAt'
+            ])
+            || incoming().diff(existing()).affectedKeys().hasOnly([
+              'hoursPerDay', 'updatedAt'
+            ])
+          );
+        allow delete: if isOwner(userId) && isValidId(userId) && isValidId(deviceId);
+      }
+    }
+  }
+}
